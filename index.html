@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepak Wadhwa - Nifty & BankNifty Options Education</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '979257785121501');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=979257785121501&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <style>
+        :root {
+            --bg-dark: #070b19;
+            --bg-card: #0f1938;
+            --bg-card-border: rgba(59, 130, 246, 0.2);
+            --text-white: #ffffff;
+            --text-muted: #94a3b8;
+            --primary-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --gradient-primary: linear-gradient(135deg, #2563eb, #0284c7);
+            --gradient-button: linear-gradient(135deg, #1d4ed8, #0369a1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at 100% 40%, rgba(6, 182, 212, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 0% 80%, rgba(37, 99, 235, 0.12) 0%, transparent 50%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+        }
+
+        /* Mobile Container Wrapper */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: #091129;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 40px;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: rgba(13, 22, 51, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .profile-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-ring {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, #d946ef, #2563eb, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(217, 70, 239, 0.4);
+        }
+
+        .avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #091129;
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .header-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        /* Hero / Featured Profile Section */
+        .hero {
+            padding: 28px 20px 14px;
+            text-align: center;
+        }
+
+        .hero-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .hero-avatar-ring {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #d946ef, #2563eb, #06b6d4);
+            box-shadow: 0 0 28px rgba(37, 99, 235, 0.45);
+            margin-bottom: 12px;
+        }
+
+        .hero-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #091129;
+        }
+
+        .hero-profile-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verified-badge {
+            color: #38bdf8;
+            font-size: 18px;
+        }
+
+        .hero-profile-role {
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            color: #38bdf8;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .tag-badge i {
+            color: #38bdf8;
+            font-size: 12px;
+        }
+
+        .main-title {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            background: linear-gradient(110deg, #ffffff 40%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            color: #94a3b8;
+            line-height: 1.5;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        /* What You Get Inside Section */
+        .inside-section {
+            padding: 16px 18px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 18px;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+            position: relative;
+        }
+
+        .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #0f1938, #0b122b);
+            border: 1px solid rgba(59, 130, 246, 0.16);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.35);
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .icon-blue {
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: #60a5fa;
+        }
+
+        .icon-cyan {
+            background: rgba(6, 182, 212, 0.15);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: #22d3ee;
+        }
+
+        .icon-amber {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fbbf24;
+        }
+
+        .icon-purple {
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            color: #c084fc;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+
+        /* CTA Bottom Section */
+        .cta-container {
+            padding: 20px 18px 10px;
+            margin-top: auto;
+        }
+
+        .telegram-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            background: linear-gradient(135deg, #0088cc, #00a2ed);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 136, 204, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(0, 136, 204, 0.5);
+            filter: brightness(1.05);
+        }
+
+        .telegram-btn i {
+            font-size: 20px;
+        }
+
+        .btn-subtext {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 10px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-effect {
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="profile-area">
+                <div class="avatar-ring">
+                    <img src="https://t.me/i/userpic/320/deepakwadhwa002.jpg" onerror="this.src='https://placehold.co/100x100/101827/ffffff?text=DW'" alt="Deepak Wadhwa">
+                </div>
+                <span class="profile-name">DEEPAK WADHWA</span>
+            </div>
+            <div class="header-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+        </header>
+
+        <!-- Hero Section with Big Profile Photo & Name -->
+        <div class="hero">
+            <div class="hero-profile">
+                <div class="hero-avatar-ring">
+                    <img src="https://t.me/i/userpic/320/deepakwadhwa002.jpg" onerror="this.src='https://placehold.co/200x200/101827/ffffff?text=DW'" alt="Deepak Wadhwa">
+                </div>
+                <div class="hero-profile-name">
+                    DEEPAK WADHWA
+                    <i class="fa-solid fa-circle-check verified-badge"></i>
+                </div>
+                <div class="hero-profile-role">Market Educator & Community Mentor</div>
+            </div>
+
+            <span class="tag-badge">
+                <i class="fa-solid fa-chart-line"></i> Nifty & BankNifty Options
+            </span>
+            <h1 class="main-title">Professional Intraday Trading Education</h1>
+            <p class="subtitle">Join India's dedicated community for real-time market learning and options strategies.</p>
+        </div>
+
+        <!-- What You Get Inside -->
+        <section class="inside-section">
+            <h2 class="section-title">What you get inside</h2>
+            
+            <div class="cards-list">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="icon-box icon-blue">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Daily Educational Updates</h3>
+                        <p class="card-desc">Timely alerts, important announcements, and curated insights delivered straight to your phone.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="icon-box icon-cyan">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Expert Tips & Strategies</h3>
+                        <p class="card-desc">Practical step-by-step guidance and proven methods to help you stay ahead every day.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="icon-box icon-amber">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Study Resources & PDFs</h3>
+                        <p class="card-desc">Downloadable notes, checklists, and high-value educational PDFs completely free.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <div class="icon-box icon-purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Exclusive Community Access</h3>
+                        <p class="card-desc">Join 15,000+ motivated learners getting direct updates inside a focused Telegram community.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <div class="cta-container">
+            <a href="https://t.me/deepakwadhwa002" target="_blank" class="telegram-btn pulse-effect">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Join Free Telegram Channel</span>
+            </a>
+            <p class="btn-subtext">✨ Join 15,000+ Members • 100% Free Access</p>
+        </div>
+
+        <!-- Disclaimer -->
+        <footer class="disclaimer">
+            Disclaimer: Educational purpose only. Not financial advice. Non-SEBI registered. All updates are for learning purposes.
+        </footer>
+    </div>
+
+</body>
+</html>
